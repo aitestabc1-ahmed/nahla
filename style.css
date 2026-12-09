@@ -404,3 +404,16 @@ body { background: var(--ds-page); }
 .nah-flash span{font-size:140px;line-height:1;color:#f0a63c;text-shadow:0 12px 34px rgba(240,166,60,.5);animation:nahFlashPop 950ms cubic-bezier(.2,1.7,.4,1) forwards}
 @keyframes nahFlashPop{0%{transform:scale(.15) rotate(-20deg);opacity:0}32%{transform:scale(1.3) rotate(8deg);opacity:1}62%{transform:scale(1) rotate(0)}100%{transform:scale(1.08);opacity:0}}
 @keyframes nahFlashFade{0%,55%{opacity:1}100%{opacity:0}}
+
+/* install to home screen */
+.nah-install{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 16px;margin:12px 0 0;border-radius:18px;border:2px solid var(--nah-honey);background:#fffdf7;color:#7a4a12;font-size:16px;font-weight:700;font-family:inherit;box-shadow:0 3px 0 rgba(217,134,26,.25);cursor:pointer}
+.nah-install:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(217,134,26,.25)}
+.nah-sheet-wrap{position:fixed;inset:0;z-index:95;background:rgba(40,26,8,.45);display:grid;place-items:end center;animation:nahSheetFade 200ms ease-out}
+.nah-sheet{width:100%;max-width:430px;background:#fffdf8;border-radius:26px 26px 0 0;padding:20px 20px 26px;text-align:center;box-shadow:0 -12px 40px rgba(0,0,0,.2);animation:nahSheetUp 260ms cubic-bezier(.2,1.2,.4,1)}
+.nah-sheet-bee{display:flex;justify-content:center;margin-bottom:6px}
+.nah-sheet b{display:block;font-size:18px;color:#3a2a12;margin-bottom:8px}
+.nah-sheet p{font-size:15px;line-height:1.7;color:#5a4a36;margin:0 0 8px}
+.nah-sheet-alt{font-size:13px;color:#8a7a64}
+.nah-sheet .nah-btn{margin-top:6px;width:100%}
+@keyframes nahSheetUp{from{transform:translateY(30px)}to{transform:translateY(0)}}
+@keyframes nahSheetFade{from{opacity:0}to{opacity:1}}
