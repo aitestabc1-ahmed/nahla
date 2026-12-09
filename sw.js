@@ -1,8 +1,8 @@
-const V = 'nahla-v17';
+const V = 'nahla-v18';
 /* Pictures and voice clips live in their own cache so an ordinary app update
    does not throw away a library the child already downloaded.
    Bump MEDIA only when the pictures or the audio files themselves change. */
-const MEDIA = 'nahla-media-2';
+const MEDIA = 'nahla-media-3';
 const SHELL = [
     './',
     './index.html',
