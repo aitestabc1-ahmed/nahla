@@ -1,4 +1,4 @@
-const V = 'nahla-v5';
+const V = 'nahla-v6';
 const SHELL = [
     './',
     './index.html',
