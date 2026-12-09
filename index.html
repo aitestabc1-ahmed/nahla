@@ -15,7 +15,13 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#fffdf6;color:#5b4a2f;font-family:system-ui,sans-serif">
+        <div style="width:64px;height:64px;border-radius:50%;border:5px solid #f3d9ab;border-top-color:#f0a63c;animation:nahla-spin 0.9s linear infinite"></div>
+        <span style="font-size:15px">بنفتح نحلة…</span>
+      </div>
+    </div>
+    <style>@keyframes nahla-spin{to{transform:rotate(360deg)}}</style>
     <div id="boot-fail" style="display:none;padding:28px 20px;text-align:center;font-family:system-ui,sans-serif;color:#5b4a2f">
       <h2 style="font-size:20px;margin:0 0 10px">حصلت مشكلة في التشغيل</h2>
       <p style="margin:0 0 18px;line-height:1.7">جرّب تحديث الصفحة. لو فضلت، اقفل التطبيق وافتحه تاني.</p>

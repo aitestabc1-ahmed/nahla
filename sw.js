@@ -1,4 +1,4 @@
-const V = 'nahla-v16';
+const V = 'nahla-v17';
 /* Pictures and voice clips live in their own cache so an ordinary app update
    does not throw away a library the child already downloaded.
    Bump MEDIA only when the pictures or the audio files themselves change. */
@@ -46,26 +46,28 @@ self.addEventListener('fetch', (e) => {
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
 
-    /* a launch from the home-screen icon is a navigation: it must never end on
-       a blank page or an error, so it falls back to the cached shell */
+    /* a launch from the home-screen icon is a navigation: serve the cached
+       shell instantly and refresh it in the background. Never wait on the
+       network first: a window that shows nothing for a second gets closed. */
     if (req.mode === 'navigate') {
         e.respondWith(
             (async () => {
                 const c = await caches.open(V);
+                let hit = null;
                 try {
-                    const ctrl = new AbortController();
-                    const timer = setTimeout(() => ctrl.abort(), 4000);
-                    const r = await fetch(req, { signal: ctrl.signal });
-                    clearTimeout(timer);
-                    if (r && r.ok) {
-                        c.put('./index.html', r.clone());
-                        return r;
-                    }
+                    hit = (await c.match('./index.html')) || (await c.match('./'));
                 } catch (err) {
-                    /* offline or slow: use the shell below */
+                    hit = null;
                 }
-                const hit = (await c.match('./index.html')) || (await c.match('./'));
+                const net = fetch(req)
+                    .then((r) => {
+                        if (r && r.ok) c.put('./index.html', r.clone());
+                        return r;
+                    })
+                    .catch(() => null);
                 if (hit) return hit;
+                const fresh = await net;
+                if (fresh) return fresh;
                 return new Response(
                     '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>نحلة</title><body style="font-family:sans-serif;padding:32px;text-align:center"><h2>افتح النت مرة واحدة</h2><p>التطبيق محتاج يتنزّل مرة واحدة وبعدها يشتغل من غير نت.</p></body></html>',
                     { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } }
