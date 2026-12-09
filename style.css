@@ -389,3 +389,5 @@ body { background: var(--ds-page); }
     66% { transform: translate(-6px, 5px) rotate(-1deg); }
 }
 .nah-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.nah-stepdot { display: inline-flex; align-items: center; gap: 4px; }
+.nah-ghost { display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
