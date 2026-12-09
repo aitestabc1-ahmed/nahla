@@ -391,3 +391,5 @@ body { background: var(--ds-page); }
 .nah-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
 .nah-stepdot { display: inline-flex; align-items: center; gap: 4px; }
 .nah-ghost { display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
+.nah-tile.is-gap { border-style: dashed; border-color: var(--nah-honey); background: #fffaf0; }
+.nah-bubble.is-letter { min-width: 64px; font-size: 24px; padding: 12px 14px; }
