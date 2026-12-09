@@ -417,3 +417,5 @@ body { background: var(--ds-page); }
 .nah-sheet .nah-btn{margin-top:6px;width:100%}
 @keyframes nahSheetUp{from{transform:translateY(30px)}to{transform:translateY(0)}}
 @keyframes nahSheetFade{from{opacity:0}to{opacity:1}}
+.nah-install.is-prep{opacity:.75;border-style:dashed}
+.nah-install[disabled]{cursor:default}
