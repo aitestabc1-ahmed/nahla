@@ -1,4 +1,4 @@
-const V = 'nahla-v2';
+const V = 'nahla-v3';
 const SHELL = [
     './',
     './index.html',
@@ -56,7 +56,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
         (async () => {
             try {
-                const r = await fetch(req);
+                const r = await fetch(req, { cache: 'no-store' });
                 if (r && r.ok) {
                     const c = await caches.open(V);
                     c.put(req, r.clone());
