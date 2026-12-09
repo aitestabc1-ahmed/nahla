@@ -319,3 +319,34 @@ body { background: var(--ds-page); }
 
 .nah-ico { flex: none; }
 .nah-live { display: inline-flex; animation: nah-pulse 900ms ease-in-out infinite; }
+
+/* motion: pictures breathe, squish on touch, bee responds */
+.nah-pic { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.nah-pic img { animation: nah-bob 3.8s ease-in-out infinite; will-change: transform; }
+.nah-pic:active img { animation: nah-squish 420ms ease-out; }
+.nah-opt img { animation: nah-bob 4.6s ease-in-out infinite; }
+.nah-opt:active img { animation: nah-squish 420ms ease-out; }
+.nah-bee { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.nah-bee:active { animation: nah-wiggle 480ms ease; }
+
+@keyframes nah-bob {
+    0%, 100% { transform: translateY(0) rotate(-1.2deg) scale(1); }
+    50% { transform: translateY(-6px) rotate(1.2deg) scale(1.02); }
+}
+@keyframes nah-squish {
+    0% { transform: scale(1); }
+    35% { transform: scale(0.9, 1.08) rotate(-3deg); }
+    70% { transform: scale(1.06, 0.95) rotate(3deg); }
+    100% { transform: scale(1); }
+}
+@keyframes nah-wiggle {
+    0% { transform: rotate(0) scale(1); }
+    25% { transform: rotate(-9deg) scale(1.07); }
+    50% { transform: rotate(8deg) scale(1.05); }
+    75% { transform: rotate(-4deg) scale(1.02); }
+    100% { transform: rotate(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nah-pic img, .nah-opt img, .nah-bee, .nah-bee-wings { animation: none; }
+}
