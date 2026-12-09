@@ -350,3 +350,42 @@ body { background: var(--ds-page); }
 @media (prefers-reduced-motion: reduce) {
     .nah-pic img, .nah-opt img, .nah-bee, .nah-bee-wings { animation: none; }
 }
+
+/* new home: honeycomb ring and tiles */
+.nah-home2 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 6px 0 20px; }
+.nah-ring { width: 186px; height: 186px; border-radius: 50%; display: grid; place-items: center; animation: nah-breathe 4.4s ease-in-out infinite; }
+.nah-ring-in { width: 154px; height: 154px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--nah-line); }
+.nah-ring-label { font-size: 13px; font-weight: 700; color: #7a6a52; }
+@keyframes nah-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+.nah-hive { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 420px; }
+.nah-hive-tile { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 14px 8px 12px; border-radius: 22px; border: 2px solid transparent; background: #fff; box-shadow: 0 6px 18px rgba(60, 45, 20, 0.08); font-family: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; animation: nah-bob 5.4s ease-in-out infinite; }
+.nah-hive-tile b { font-size: 16px; }
+.nah-hive-tile small { font-size: 11px; color: #8a7a62; }
+.nah-hive-tile:nth-child(2) { animation-delay: -1.4s; }
+.nah-hive-tile:nth-child(3) { animation-delay: -2.7s; }
+.nah-hive-tile:nth-child(4) { animation-delay: -4.1s; }
+.nah-hive-tile:active { transform: scale(0.96); }
+.nah-hive-tile.is-learn { border-color: #f0a63c; color: #8a5a10; }
+.nah-hive-tile.is-games { border-color: #73a89a; color: #2f6b5e; }
+.nah-hive-tile.is-quiz { border-color: #c8a2f0; color: #6a4b93; }
+.nah-hive-tile.is-fly { border-color: #8fb8ff; color: #2f5aa8; }
+
+/* flying word game */
+.nah-fly { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 420px; margin: 0 auto; padding: 4px 0 12px; }
+.nah-fly-sky { position: absolute; inset: 0; pointer-events: none; border-radius: 24px; background: radial-gradient(120% 70% at 50% 0%, #fff8ea 0%, rgba(255, 255, 255, 0) 72%); }
+.nah-fly-top { display: flex; align-items: flex-end; gap: 14px; }
+.nah-fly-bee { animation: nah-bob 3.2s ease-in-out infinite; }
+.nah-fly-jar { width: 52px; height: 80px; border-radius: 12px 12px 16px 16px; border: 3px solid #e2c58a; background: #fffdf6; position: relative; overflow: hidden; }
+.nah-jar-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 0; background: linear-gradient(#f7c85a, #e8a72c); transition: height 420ms ease; }
+.nah-fly-opts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.nah-bubble { min-width: 96px; padding: 14px 18px; border-radius: 999px; border: 2px solid var(--nah-line); background: #fff; font-family: inherit; font-size: 20px; font-weight: 800; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; box-shadow: 0 6px 14px rgba(60, 45, 20, 0.07); animation: nah-drift 4.6s ease-in-out infinite; }
+.nah-bubble.b1 { animation-delay: -1.5s; }
+.nah-bubble.b2 { animation-delay: -3s; }
+.nah-bubble.is-ok { border-color: #3f9d6f; background: #eafaf1; animation: nah-squish 420ms ease-out; }
+.nah-bubble.is-wob { animation: nah-shake 320ms ease; }
+@keyframes nah-drift {
+    0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+    33% { transform: translate(7px, -8px) rotate(2deg); }
+    66% { transform: translate(-6px, 5px) rotate(-1deg); }
+}
+.nah-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
