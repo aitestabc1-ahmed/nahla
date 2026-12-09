@@ -1,4 +1,8 @@
-const V = 'nahla-v6';
+const V = 'nahla-v8';
+/* Pictures and voice clips live in their own cache so an ordinary app update
+   does not throw away a library the child already downloaded.
+   Bump MEDIA only when the pictures or the audio files themselves change. */
+const MEDIA = 'nahla-media-2';
 const SHELL = [
     './',
     './index.html',
@@ -24,7 +28,14 @@ self.addEventListener('activate', (e) => {
     e.waitUntil(
         caches
             .keys()
-            .then((keys) => Promise.all(keys.filter((k) => k !== V).map((k) => caches.delete(k))))
+            .then((keys) =>
+                Promise.all(
+                    keys
+                        .filter((k) => k !== V && k !== MEDIA)
+                        .filter((k) => k.indexOf('nahla-v') === 0 || k.indexOf('nahla-media-') === 0)
+                        .map((k) => caches.delete(k))
+                )
+            )
             .then(() => self.clients.claim())
     );
 });
@@ -39,7 +50,7 @@ self.addEventListener('fetch', (e) => {
 
     if (isMedia) {
         e.respondWith(
-            caches.open(V).then(async (c) => {
+            caches.open(MEDIA).then(async (c) => {
                 const hit = await c.match(req);
                 const net = fetch(req)
                     .then((r) => {
