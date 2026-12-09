@@ -16,6 +16,33 @@
   </head>
   <body>
     <div id="root"></div>
+    <div id="boot-fail" style="display:none;padding:28px 20px;text-align:center;font-family:system-ui,sans-serif;color:#5b4a2f">
+      <h2 style="font-size:20px;margin:0 0 10px">حصلت مشكلة في التشغيل</h2>
+      <p style="margin:0 0 18px;line-height:1.7">جرّب تحديث الصفحة. لو فضلت، اقفل التطبيق وافتحه تاني.</p>
+      <button onclick="location.reload()" style="font:inherit;font-size:17px;padding:14px 26px;border:0;border-radius:16px;background:#f0a63c;color:#3a2a12">تحديث</button>
+    </div>
+    <script>
+      (function () {
+        var shown = false;
+        function fail(why) {
+          if (shown) return;
+          var root = document.getElementById('root');
+          if (root && root.childElementCount) return;
+          shown = true;
+          var box = document.getElementById('boot-fail');
+          if (box) box.style.display = 'block';
+          try {
+            window.__nahlaBootError = String(why || 'unknown').slice(0, 300);
+          } catch (e) {}
+        }
+        window.addEventListener('error', function (e) { fail(e && e.message); });
+        window.addEventListener('unhandledrejection', function (e) { fail(e && e.reason && (e.reason.message || e.reason)); });
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (!root || !root.childElementCount) fail('nothing rendered');
+        }, 6000);
+      })();
+    </script>
     <script src="./bundle.js"></script>
     <script>
       if ("serviceWorker" in navigator) {
