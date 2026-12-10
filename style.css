@@ -429,3 +429,6 @@ body { background: var(--ds-page); }
 .nah-listening .nah-ghost { margin-inline-start: auto; }
 .nah-note-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 .nah-tiny { font-size: 12.5px; color: #7a6a50; line-height: 1.5; margin: 6px 2px 0; }
+
+/* the install path that actually works on this phone */
+.nah-install.is-shortcut { background: linear-gradient(180deg, #ffe9c7, #ffd79a); border-color: #e0a63c; color: #6b4a12; }
